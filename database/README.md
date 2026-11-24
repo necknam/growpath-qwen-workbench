@@ -1,89 +1,58 @@
-# 현재 로컬 상태 — 2026-10-26
+# GrowPath 데이터베이스
 
-이 PC의 Miniforge `llm_env`와 로컬 PostgreSQL `growpath`를 기준으로 최신화했다. **가상 직원 100명 + 기존 사용자 5명 = 총 105명**, 5개 대상 부서 각 20명·부서장 각 1명이다. 마이그레이션 001~020 적용, 실제 DB 기준 ERD·구조 문서 갱신 및 최신 덤프 복원 검증을 통과했다. 최신 덤프는 `data/exports/growpath_local_100_passwords_20261026.dump`다.
+GrowPath에서 쓰는 업무용 PostgreSQL의 스키마와 마이그레이션을 관리합니다. 공식 API에서 학습자료를 수집해 관련 스킬에 연결하고, pgvector에 추천용 임베딩을 저장합니다. [ERD](../docs/ERD_최종.html)에서 테이블 관계를, [DB 구조 안내](../docs/DATABASE.md)에서 테이블별 역할을 볼 수 있습니다.
 
-**[Miniforge 실행·복원 안내](RESTORE_OTHER_PC.md)**를 먼저 따른다. `.venv` 생성은 필요 없다. 아래 날짜별 Cloud·전달본 절은 과거 이력이며 현재 상태보다 우선하지 않는다. 이전 Cloud 100명의 완전 복원이 아닌 사용자 승인 시드 재구성이다. 테스트 직원 100명의 공통 로그인 비밀번호를 사용자 지정값으로 설정하고 100건 검증했다. 기존 사용자 5명의 사번 누락은 추정하지 않고 검증 경고로 보존했다.
+| 경로 | 역할 |
+| --- | --- |
+| [`src/database/migrations/`](src/database/migrations/) | 스키마 변경 이력 |
+| [`src/database/ingestion/`](src/database/ingestion/) | 공식 자료 수집, AI·IT 적합성 심사, 적재 검증 |
+| [`src/database/vectors/`](src/database/vectors/) | 자료·규정 임베딩 관리 |
+| [`scripts/`](scripts/) | 로컬 DB 실행, 점검, 백업 및 복원 도구 |
+| [`config/`](config/) | 수집 범위와 실행 설정 |
 
-# PostgreSQL 관리와 AI·IT 학습자료 자동 적재
+## 로컬 DB 실행
 
-한국어·국내 대상 AI·IT 역량 학습자료를 수집하고 GPT-6 Luna가 승인한 자료만 적재합니다. 기존 테이블·외래키·스킬 ID는 유지하며, 승인된 신청 기간 컬럼 3개·상태 조회 뷰와 향후 자료별 요약용 nullable ai_mention 컬럼만 추가합니다.
-
-## 처음 한 번 설정
-
-Miniforge `llm_env`(Python 3.12) 환경에서 이 README가 있는 `database` 폴더를 엽니다. PowerShell에서 `conda`가 인식되지 않으면 위 실행 안내의 `$py` 절대 경로를 사용합니다.
+Windows PowerShell에서 Python 3.12 환경을 활성화하고 `database` 폴더에서 실행합니다. 새 PC이거나 DB를 아직 복원하지 않았다면 [Miniforge 환경·복원 안내](RESTORE_OTHER_PC.md)를 먼저 참고하세요.
 
 ```powershell
 python -m pip install -r requirements.txt
 python scripts/local_db.py start
+python scripts/local_db.py status
 python scripts/db.py verify
 ```
 
-기존 DB가 복원되어 있어야 합니다. 새 PC는 [전체 복원 안내](../DB_복원.md)를 먼저 따릅니다. 자료 적재 명령으로 테이블이나 컬럼을 자동 생성·확장하지 않습니다.
+접속 설정은 [`.env.sample`](.env.sample)을 참고하세요. 로컬 DB 연결에는 `.env.local` 값이 우선 적용됩니다.
 
-`.env.sample`을 참고해 `.env`에 `OPENAI_API_KEY`, K-MOOC·도서관 정보나루·CareerNet 등 수집 API 키와 DB 접속 정보를 설정합니다. `.env.local`이 `.env`보다 우선합니다. 실제 키는 저장소에 올리지 않습니다. **분류 모델은 코드의 `gpt-6-luna`로 고정**하며 일반 `OPENAI_MODEL` 설정과 무관합니다. 해당 모델의 API 사용 권한이 필요합니다. 임베딩은 기존 `text-embedding-3-small`을 사용합니다.
+## 학습자료 갱신
 
-## 한 번에 실행
+[`load_data.py`](load_data.py)는 공식 출처에서 도서·강좌·자격증·직무·전공 정보를 가져옵니다. GPT-6 Luna가 AI·IT 학습 적합성과 후보 스킬을 판정하면, 승인된 자료를 기존 출처·ID에 맞춰 갱신합니다. 추천용 임베딩에는 `text-embedding-3-small`을 사용합니다.
 
 ```powershell
 python load_data.py
 ```
 
-Windows에서는 Python 환경을 준비한 뒤 **`run_catalog.cmd`를 더블클릭**해도 됩니다. `%USERPROFILE%/miniforge3/envs/llm_env/python.exe`를 먼저 사용하고, 없으면 기존 `.venv`, 마지막으로 PATH의 `python`을 사용합니다.
+명령을 실행하기 전에 대상 DB와 출처별 API 키를 확인하세요. Windows에서는 [`run_catalog.cmd`](run_catalog.cmd)로도 실행할 수 있습니다. 수집 범위와 심사 기준은 [IT 분야 안내](IT_SCOPE.md)에 있습니다.
 
-실행 순서는 다음과 같습니다.
+| 옵션 | 동작 |
+| --- | --- |
+| 기본 실행 | 기존 자료를 초기화하지 않고 새 자료와 변경분을 반영합니다. |
+| `--dry-run` | 수집과 유료 심사까지 진행합니다. DB 저장과 임베딩은 건너뜁니다. |
+| `--skip-embeddings` | 적재 후 임베딩 갱신을 미룹니다. AI 심사는 진행합니다. |
+| `--reset-catalog` | 스킬 연결 자료와 해당 연결을 먼저 초기화합니다. |
+| `--report <경로>` | 실행 요약을 지정한 경로에 JSON으로 저장합니다. |
 
-1. 기존 DB·API 키 설정을 확인합니다. **기본 실행은 초기화하지 않고 기존 자료를 유지하며 갱신합니다.**
-2. 공식 API에서 AI·IT 자료를 다시 수집하고 출처·한국어·분야·상세 내용·이용 가능성을 검사합니다. 유효한 원본 API 캐시는 재사용합니다.
-3. GPT-6 Luna가 AI·IT 학습 적합성과 스킬 연결을 승인/제외합니다. AI 모델 개발·학습·평가 외에도 성인 대상 생성형 AI 활용·프롬프트 작성·AI 에이전트·업무 자동화 실습을 포함합니다. 키워드만 등장하는 교양·전망·아동·문학은 제외합니다.
-4. 승인 자료를 기존 ID/출처 기준으로 추가·갱신하고 API 설명·시험 과목·교육과정 원문을 저장합니다. 임의 자료나 AI 생성 설명은 넣지 않습니다.
-5. 부적합 자료·연결을 자동 정리하고 임베딩을 갱신합니다. 출처·설명·상태·스킬 연결·벡터 검사가 통과한 경우에만 적재를 확정합니다. 실패하면 해당 갱신을 롤백합니다.
+실행 후 `status`, `database_changes`, `missing_or_stale_vectors`를 확인하세요. DB에 쓰기 전에 수집 API의 연결 상태만 확인할 때는 `python diagnose_catalog.py`를 실행합니다.
 
-도서는 KDC 004·005를 기본으로 하고, 구체적인 AI 실습 내용과 AI 심사를 통과한 업무 활용서는 325(경영) 분류도 허용합니다. 경영 분류나 AI라는 단어만으로 승인하지 않습니다. 새 스킬 ID나 테이블·컬럼은 추가하지 않습니다.
+## 백업·복원 검증
 
-API 설명은 도서·자격증·직무·전공의 `description`, 강좌의 `syllabus_summary`에 저장합니다. 별도 소개가 없으면 API 시험 과목·교육과정 원문을 그대로 재사용합니다. 내용은 추천용 임베딩에도 반영됩니다.
-
-AI 판정 이유·원문 응답·심사 이력·판정 캐시는 DB나 파일에 저장하지 않습니다. 실행 중 승인·제외 건수만 표시하며 같은 실행 내 중복 호출만 메모리에서 방지합니다. 재실행하면 다시 심사합니다. AI 응답 오류/거절/잘림·접근 권한 오류를 승인으로 처리하거나 다른 모델로 대체하지 않습니다.
-
-초기화가 필요한 경우에만 `--reset-catalog`를 명시합니다. 이 옵션은 스킬 관련 자료와 해당 자료 연결만 먼저 초기화하며, 직원·프로젝트·진단·로드맵 본문·규정과 스킬 ID는 유지합니다. 기본 실행에서는 이 과정을 수행하지 않습니다.
-
-자료의 제목·소개·교육과정·시험 과목·후보 스킬을 OpenAI API에 보내므로 AI 심사와 임베딩 비용이 발생합니다. 직원·프로젝트·규정 데이터는 분류 요청에 포함하지 않습니다. 원본 API의 호출 한도나 자료 부재로 수집이 덜 끝나면 결과가 `INCOMPLETE` 또는 `PARTIAL`일 수 있습니다.
-
-## 다른 실행 옵션
-
-```powershell
-# 미리보기: 수집 + 유료 AI 심사. 초기화·DB 저장·임베딩은 실행하지 않음
-python load_data.py --dry-run
-
-# 기본 동작과 같은 초기화 없는 갱신 (기존 호환 옵션)
-python load_data.py --incremental
-
-# 명시적으로 스킬 관련 자료를 먼저 초기화해야 할 때만 사용
-python load_data.py --reset-catalog
-
-# 임베딩만 나중에 실행 (AI 심사는 그대로 필수)
-python load_data.py --skip-embeddings
-python -m src.database.vectors.resource_vectors embed
-
-# API 연결 진단: 적재·AI·임베딩 호출 없이 확인
-python diagnose_catalog.py --output data/transfer/api_diagnosis.json
-```
-
-`--skip-embeddings`는 AI 심사를 생략하는 옵션이 아닙니다. `--allow-partial`은 일부 수집 분류 실패를 허용하는 기존 옵션이며 AI 심사 실패를 우회하지 못합니다. `--max-pages`는 API 페이지 수를 제한합니다. `--report`를 명시한 경우에만 기존 형식의 실행 요약을 저장하며 AI 개별 판정은 저장하지 않습니다.
-
-완료 시 마지막 결과의 `status`, `database_changes`, 벡터의 `missing_or_stale_vectors`를 확인합니다. 수집 도중의 건수는 저장 완료를 의미하지 않습니다. 초기화 전 백업은 자료 복구용이며 AI 심사 이력이 아닙니다.
-
-## 범위와 점검
-
-[IT 분야 제한](IT_SCOPE.md) · [DB 구조와 접속](../docs/DATABASE.md) · [ERD](../docs/ERD_최종.html)
+[전체 복원 안내](../DB_복원.md)에 최신 덤프와 새 PC·기존 서버에서 복원하는 절차가 있습니다. 2026-10-26 검증 기록은 PostgreSQL 17.11과 pgvector 0.8.2를 사용했으며, 마이그레이션 001~020 및 가상 직원 100명과 기존 사용자 5명을 포함한 DB를 기준으로 작성했습니다.
 
 ```powershell
 python -m unittest tests.test_ai_it_scope tests.test_ai_catalog_filter tests.test_catalog_scope tests.test_catalog_expansion tests.test_regulation_vectors -v
 ```
 
-테스트는 AI/수집 응답을 모의 처리하며 유료 API나 실행 DB에 연결하지 않습니다. 모델의 실제 의미 판정 정확도를 보장하는 검사는 아닙니다.
-
-AI 응답 형식은 [OpenAI 공식 Structured Outputs 안내](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)를 따릅니다. 로드맵 UI·에이전트·학습 데이터 생성기는 이 폴더에 포함하지 않습니다.
-
+<details>
+<summary>2026년 10월 전달본·시트·테스트 데이터 변경 기록</summary>
 
 ## 이번 전달본 상태 (2026-10-22)
 
@@ -176,3 +145,5 @@ Supabase TEST_MANUAL 100명 전체에 사용자 지정 공통 테스트 비밀�
 
 
 검증 완료(2026-10-26): 별도 growpath_verify_20261026 DB에 실제 복원, 50테이블·12,519행·210제약·자료/규정 벡터 검사 PASS. 회귀 테스트 4/4 PASS. 가상 직원 기술 293행·자격 96행·학력 100행. 검증 기록은 data/local_db/local_refresh_verification.json. 복원 검증 DB는 조사·비교용으로 보존했다.
+
+</details>
