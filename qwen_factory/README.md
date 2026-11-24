@@ -7,7 +7,7 @@ python -m pip install -r requirements.txt
 streamlit run scripts/local_dashboard.py
 ```
 
-Cloud는 necknam/fine-tuning main의 최상위 streamlit_app.py다. 로컬 .env와 Cloud Secrets는 별도 관리한다. 확정 학습1,500건과 공통10개 입력은 data에 포함하며 가중치·체크포인트·비밀값은 Git에서 제외한다. GPU 의존성은 Linux RunPod 전용 requirements-runpod.txt다.
+Cloud에 새로 배포할 때는 `necknam/growpath-qwen-workbench`의 `main` 브랜치와 최상위 `streamlit_app.py`를 선택한다. 로컬 .env와 Cloud Secrets는 별도 관리한다. 확정 학습1,500건과 공통10개 입력은 data에 포함하며 가중치·체크포인트·비밀값은 Git에서 제외한다. GPU 의존성은 Linux RunPod 전용 requirements-runpod.txt다.
 
 현재 공통 평가 버전은 prompts.app_v2.jsonl이다. 개선 v4 P01의 기존/개선 2·5에포크 총40개 비교는 완료됐으며 품질 gate는 FAILED다. 개선 v4 P02~P06은 진행하지 않았다. 이후 별도 승인된 복구 원본 P02~P06 저장 전용 학습은 완료됐고, 가중치10개·고정10개 번들5개의 외부 해시를 검증했다. 해당 실행의 생성 답변은0건이며 다른 PC 생성기는 미구현이다.
 

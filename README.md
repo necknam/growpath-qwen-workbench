@@ -1,9 +1,17 @@
-# GrowPath DB · Qwen Factory
+# GrowPath Qwen Workbench
 
-시트·DB의 변경 이유와 적용 상태는 [시트_DB_변경점.md](시트_DB_변경점.md)에 기록합니다. 로컬 반영과 Cloud 배포 상태를 구분합니다.
+GrowPath에서 사용한 Qwen LoRA 실험을 기록하고 PostgreSQL 자료를 관리하는 작업 공간입니다.
 
+| 경로 | 다루는 작업 |
+| --- | --- |
+| [`qwen_factory/`](qwen_factory/) | Qwen 학습 설정, 공통 입력으로 비교한 모델 출력, Streamlit 실험 대시보드 |
+| [`database/`](database/) | PostgreSQL 스키마와 자료 적재, pgvector, 백업·복원 |
 
-PostgreSQL 관리와 파인튜닝 실험을 관리하는 저장소다.
+팀 서비스에서 수정한 로드맵 출력 검증과 재시도 흐름은 [GrowPath PR #265](https://github.com/20260528-skn-family-ai-33/SKN33-Final-2Team/pull/265)에서 볼 수 있습니다.
+
+## 저장소 구조
+
+시트와 DB의 변경 이유, 로컬 반영 및 배포 기록은 [시트·DB 변경 기록](시트_DB_변경점.md)에 정리했습니다.
 
 ```text
 project/
@@ -57,7 +65,7 @@ python -m pip install -r requirements.txt
 streamlit run scripts/local_dashboard.py
 ```
 
-Streamlit Cloud의 저장소는 necknam/fine-tuning, main 브랜치, 최상위 streamlit_app.py다. Cloud Secrets는 별도로 설정한다. GPU용 requirements-runpod.txt는 RunPod Linux 전용이며 로컬 대시보드 환경과 구분한다.
+Streamlit Community Cloud에서 새로 배포할 때는 `necknam/growpath-qwen-workbench`의 `main` 브랜치와 최상위 `streamlit_app.py`를 선택한다. Cloud Secrets는 별도로 설정한다. GPU용 `requirements-runpod.txt`는 RunPod Linux에서 사용한다.
 
 ## 데이터와 현재 실험
 
