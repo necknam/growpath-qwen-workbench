@@ -7,7 +7,12 @@ GrowPath에서 사용한 Qwen LoRA 실험을 기록하고 PostgreSQL 자료를 �
 | [`qwen_factory/`](qwen_factory/) | Qwen 학습 설정, 공통 입력으로 비교한 모델 출력, Streamlit 실험 대시보드 |
 | [`database/`](database/) | PostgreSQL 스키마와 자료 적재, pgvector, 백업·복원 |
 
-팀 서비스에서 수정한 로드맵 출력 검증과 재시도 흐름은 [GrowPath PR #265](https://github.com/20260528-skn-family-ai-33/SKN33-Final-2Team/pull/265)에서 볼 수 있습니다.
+## 자료를 확인하는 순서
+
+- **자료 적재와 검색** — [DB 스키마·pgvector 안내](docs/DATABASE.md)에서 테이블과 검색 구성을 볼 수 있습니다. [DB 복원 절차](DB_복원.md)에는 로컬 실행과 복원이 정리돼 있습니다.
+- **학습 설정과 평가 입력** — [Qwen Factory](qwen_factory/README.md)에서 학습·실행 방법을, [공통 평가 입력](qwen_factory/data/eval/prompts.app_v2.jsonl)에서 비교에 사용한 입력을 확인할 수 있습니다.
+- **모델 출력 평가** — [V18 병합 모델의 비교 사례](docs/model_evaluation_reports/v_fin_27B_merged_f1827b00/)에서 입력별 출력을 확인할 수 있습니다. 부분 수정 요청은 바꿀 항목의 반영과 기존 항목의 보존을 각각 봤습니다. [전체 평가 보고서](docs/최신_평가_결과_보고서.md)
+- **팀 서비스 연동** — Ollama의 출력 구조가 달라졌을 때의 정규화와 과제 누락 보완은 [응답 정규화 PR #210](https://github.com/20260528-skn-family-ai-33/SKN33-Final-2Team/pull/210)과 [부분 재요청 PR #265](https://github.com/20260528-skn-family-ai-33/SKN33-Final-2Team/pull/265)에, 사용자 흐름과 담당 범위는 [GrowPath 기여 기록](https://github.com/necknam/Portfolio/blob/main/docs/growpath.md)에 있습니다.
 
 ## 저장소 구조
 
@@ -74,7 +79,7 @@ Streamlit Community Cloud에서 새로 배포할 때는 `necknam/growpath-qwen-w
 개선 v4 P01 비교와 별도 승인된 복구 원본 P02~P06 학습은 완료됐다. 현재 상태는 [핸드오프](docs/CODEX_HANDOFF.md)를 따른다. [학습·비교 실행 기준](docs/학습_비교_실행기준_20261023.md)은 당시 실험 조건을 보존한 문서이며 새 학습 실행 지시가 아니다.
 
 최종 기록(2026-10-28):
-- **27B 가중치 결합 완성형 모델(`v_fin`) 배포 및 평가 완료 (타 모델 대비 약 10% 성능 우위로 최종 선정)**: 전체 후보 모델군 대비 제약 준수율·부분 수정 정확도·실무 구체성에서 **약 10%의 성능 이점**을 보인 `V18` LoRA 가중치를 `Qwen/Qwen3.8-27B` 베이스 모델에 영구 결합(`merge_and_unload`)하여 **[`Ssum-mer/qwen3.8-27b-growpath-v18`](https://huggingface.co/Ssum-mer/qwen3.8-27b-growpath-v18)**에 배포하고, 개정된 공통 평가 입력 10종(`prompts.app_v2.jsonl`, 4~12주 및 사내 정기 업무 보고서 자동화)에 대한 A100 BF16 추론 보고서(`v_fin`)와 AI/휴먼 평가를 Streamlit 및 Neon DB에 동기화 완료했다.
+- **27B `v_fin` 병합·평가** — V18 LoRA 가중치를 기본 모델에 병합하고 [Hugging Face 모델](https://huggingface.co/Ssum-mer/qwen3.8-27b-growpath-v18)을 올렸습니다. 변경한 공통 입력 10건으로 A100 BF16 추론을 실행했고, 평가 결과를 Streamlit과 Neon DB에 반영했습니다. 비교 결과는 해당 입력과 평가 기준 범위에서 읽을 수 있습니다. [10건의 출력 기록](docs/model_evaluation_reports/v_fin_27B_merged_f1827b00/)
 - **Qwen3.5-4B 확장 3,000건 P01~P03 완료**: `Qwen/Qwen3.5-4B` 확장 3,000건 학습(P01, P02, P03) 및 1단계~4단계 비교 보고서(`docs/model_evaluation_reports/`)와 대시보드 연동을 완료했다. 상세 내역은 [파인튜닝 히스토리](docs/파인튜닝_히스토리.md) 및 [최신 평가 결과 보고서](docs/최신_평가_결과_보고서.md)를 참조한다.
 
 project_v2는 별도 로컬 저장소이며 push 금지다. 기존 project P01 실행 설정은 별도 유지한다.
