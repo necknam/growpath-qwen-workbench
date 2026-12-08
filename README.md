@@ -11,7 +11,7 @@ GrowPath에서 사용한 Qwen LoRA 실험을 기록하고 PostgreSQL 자료를 �
 
 - **자료 적재와 검색** — [DB 스키마·pgvector 안내](docs/DATABASE.md)에서 테이블과 검색 구성을 볼 수 있습니다. [DB 복원 절차](DB_복원.md)에는 로컬 실행과 복원이 정리돼 있습니다.
 - **학습 설정과 평가 입력** — [Qwen Factory](qwen_factory/README.md)에서 학습·실행 방법을, [공통 평가 입력](qwen_factory/data/eval/prompts.app_v2.jsonl)에서 비교에 사용한 입력을 확인할 수 있습니다.
-- **모델 출력 평가** — [V18 병합 모델의 비교 사례](docs/model_evaluation_reports/v_fin_27B_merged_f1827b00/)에서 입력별 출력을 확인할 수 있습니다. 부분 수정 요청은 바꿀 항목의 반영과 기존 항목의 보존을 각각 봤습니다. [전체 평가 보고서](docs/최신_평가_결과_보고서.md)
+- **모델 출력 평가** — [V18 5차원 재평가](docs/최신_평가_결과_보고서.md#v18-5차원-재평가)에서 Base·V18·gpt-6-luna의 동일 입력 10건 비교와 V18 단독 200건 결과를 확인할 수 있습니다. [기존 `v_fin` 입력별 출력 기록](docs/model_evaluation_reports/v_fin_27B_merged_f1827b00/)
 - **팀 서비스 연동** — Ollama의 출력 구조가 달라졌을 때의 정규화와 과제 누락 보완은 [응답 정규화 PR #210](https://github.com/20260528-skn-family-ai-33/SKN33-Final-2Team/pull/210)과 [부분 재요청 PR #265](https://github.com/20260528-skn-family-ai-33/SKN33-Final-2Team/pull/265)에, 사용자 흐름과 담당 범위는 [GrowPath 기여 기록](https://github.com/necknam/Portfolio/blob/main/docs/growpath.md)에 있습니다.
 
 ## 저장소 구조
