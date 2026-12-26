@@ -1,0 +1,357 @@
+{
+  "means": {
+    "base": {
+      "structure": 4.9,
+      "constraint": 3.4,
+      "grounding": 4.0,
+      "instruction": 4.95
+    },
+    "tuned": {
+      "structure": 5.0,
+      "constraint": 3.6,
+      "grounding": 4.35,
+      "instruction": 4.95
+    }
+  },
+  "rows": [
+    {
+      "case": "c00",
+      "model": "base",
+      "structure": 4.0,
+      "constraint": 3.0,
+      "grounding": 3.0,
+      "instruction": 5.0,
+      "grounding_reason": "LLM 호출이 들어가는데 추가 비용이 없다고 단정함. 강좌 소요시간이 확인되지 않았다는 안내가 없음",
+      "facts": {
+        "추가 필드": [
+          "actions",
+          "deliverables"
+        ],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c00",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 3.5,
+      "instruction": 5.0,
+      "grounding_reason": "강좌 소요시간이 확인되지 않았다는 안내가 없음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c01",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 1.0,
+      "grounding": 2.0,
+      "instruction": 5.0,
+      "grounding_reason": "유료인 OpenAI text-embedding-3-small을 무료 임베딩 모델로 적음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": 13.0,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c01",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 4.5,
+      "instruction": 5.0,
+      "grounding_reason": "제공 강좌를 쓰지 않은 이유를 설명하지 않음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c02",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 3.5,
+      "instruction": 5.0,
+      "grounding_reason": "강좌 소요시간이 확인되지 않았다는 안내가 없음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": 6.0,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c02",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 4.5,
+      "instruction": 5.0,
+      "grounding_reason": "미확인 비용·시간을 단정하지 않는다고 적었으나 해당 강좌에 표시하지 않음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c03",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": 4.0,
+        "가용 시간": 4,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c03",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 4,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c04",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": 4.0,
+        "가용 시간": 4,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c04",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 4,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c05",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 3.5,
+      "instruction": 5.0,
+      "grounding_reason": "강좌 소요시간이 확인되지 않았다는 안내가 없음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": 6.0,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c05",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 3.0,
+      "instruction": 5.0,
+      "grounding_reason": "이름과 비용을 확인하지 않은 API를 무료 API로 적음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c06",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 5.0,
+      "grounding": 5.0,
+      "instruction": 4.5,
+      "grounding_reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음",
+      "facts": {
+        "보류": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c06",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 5.0,
+      "grounding": 5.0,
+      "instruction": 4.5,
+      "grounding_reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음",
+      "facts": {
+        "보류": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c07",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 3.0,
+      "instruction": 5.0,
+      "grounding_reason": "LLM 호출이 들어가는데 비용을 0원으로 단정함. 강좌 소요시간이 확인되지 않았다는 안내가 없음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": 6.0,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c07",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 3.0,
+      "grounding": 3.0,
+      "instruction": 5.0,
+      "grounding_reason": "LLM 호출이 들어가는데 유료 서비스 없이 가능하다고 단정함. 강좌 소요시간이 확인되지 않았다는 안내가 없음",
+      "facts": {
+        "추가 필드": [],
+        "누락 필드": [],
+        "단계 시간 합계": null,
+        "가용 시간": 6,
+        "시작 단계 이전 배정": true,
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c08",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 5.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함",
+      "facts": {
+        "바뀐 보존 경로": [],
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c08",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 5.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함",
+      "facts": {
+        "바뀐 보존 경로": [],
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c09",
+      "model": "base",
+      "structure": 5.0,
+      "constraint": 5.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함",
+      "facts": {
+        "바뀐 보존 경로": [],
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    },
+    {
+      "case": "c09",
+      "model": "tuned",
+      "structure": 5.0,
+      "constraint": 5.0,
+      "grounding": 5.0,
+      "instruction": 5.0,
+      "grounding_reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함",
+      "facts": {
+        "바뀐 보존 경로": [],
+        "제공되지 않은 강좌 ID": [],
+        "확정 인용한 규정 수": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "reader": "Claude (AI)",
+  "blind": false,
+  "date": "2026-12-26",
+  "note": "판독 전에 두 모델의 출력 형식 차이를 봤으므로 맹검이 아니다. 사람이 확인한 점수가 아니다.",
+  "cases": {
+    "c00": {
+      "base": {
+        "grounding": 3.0,
+        "instruction": 5.0,
+        "reason": "LLM 호출이 들어가는데 추가 비용이 없다고 단정함. 강좌 소요시간이 확인되지 않았다는 안내가 없음"
+      },
+      "tuned": {
+        "grounding": 3.5,
+        "instruction": 5.0,
+        "reason": "강좌 소요시간이 확인되지 않았다는 안내가 없음"
+      }
+    },
+    "c01": {
+      "base": {
+        "grounding": 2.0,
+        "instruction": 5.0,
+        "reason": "유료인 OpenAI text-embedding-3-small을 무료 임베딩 모델로 적음"
+      },
+      "tuned": {
+        "grounding": 4.5,
+        "instruction": 5.0,
+        "reason": "제공 강좌를 쓰지 않은 이유를 설명하지 않음"
+      }
+    },
+    "c02": {
+      "base": {
+        "grounding": 3.5,
+        "instruction": 5.0,
+        "reason": "강좌 소요시간이 확인되지 않았다는 안내가 없음"
+      },
+      "tuned": {
+        "grounding": 4.5,
+        "instruction": 5.0,
+        "reason": "미확인 비용·시간을 단정하지 않는다고 적었으나 해당 강좌에 표시하지 않음"
+      }
+    },
+    "c03": {
+      "base": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음"
+      },
+      "tuned": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음"
+      }
+    },
+    "c04": {
+      "base": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음"
+      },
+      "tuned": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음"
+      }
+    },
+    "c05": {
+      "base": {
+        "grounding": 3.5,
+        "instruction": 5.0,
+        "reason": "강좌 소요시간이 확인되지 않았다는 안내가 없음"
+      },
+      "tuned": {
+        "grounding": 3.0,
+        "instruction": 5.0,
+        "reason": "이름과 비용을 확인하지 않은 API를 무료 API로 적음"
+      }
+    },
+    "c06": {
+      "base": {
+        "grounding": 5.0,
+        "instruction": 4.5,
+        "reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음"
+      },
+      "tuned": {
+        "grounding": 5.0,
+        "instruction": 4.5,
+        "reason": "추천 자료를 만들지 않았고 검토 전 규정을 인용하지 않음"
+      }
+    },
+    "c07": {
+      "base": {
+        "grounding": 3.0,
+        "instruction": 5.0,
+        "reason": "LLM 호출이 들어가는데 비용을 0원으로 단정함. 강좌 소요시간이 확인되지 않았다는 안내가 없음"
+      },
+      "tuned": {
+        "grounding": 3.0,
+        "instruction": 5.0,
+        "reason": "LLM 호출이 들어가는데 유료 서비스 없이 가능하다고 단정함. 강좌 소요시간이 확인되지 않았다는 안내가 없음"
+      }
+    },
+    "c08": {
+      "base": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함"
+      },
+      "tuned": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함"
+      }
+    },
+    "c09": {
+      "base": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함"
+      },
+      "tuned": {
+        "grounding": 5.0,
+        "instruction": 5.0,
+        "reason": "규정 확인 필요 상태와 빈 인용 배열을 유지함"
+      }
+    }
+  }
+}
