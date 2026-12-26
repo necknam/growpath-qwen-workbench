@@ -79,7 +79,7 @@ Streamlit Community Cloud에서 새로 배포할 때는 `necknam/growpath-qwen-w
 개선 v4 P01 비교와 별도 승인된 복구 원본 P02~P06 학습은 완료됐다. 현재 상태는 [핸드오프](docs/CODEX_HANDOFF.md)를 따른다. [학습·비교 실행 기준](docs/학습_비교_실행기준_20261023.md)은 당시 실험 조건을 보존한 문서이며 새 학습 실행 지시가 아니다.
 
 최종 기록(2026-10-28):
-- **27B `v_fin` 병합·평가** — V18 LoRA 가중치를 기본 모델에 병합하고 [Hugging Face 모델](https://huggingface.co/Ssum-mer/qwen3.8-27b-growpath-v18)을 올렸습니다. 변경한 공통 입력 10건으로 A100 BF16 추론을 실행했고, 평가 결과를 Streamlit과 Neon DB에 반영했습니다. 비교 결과는 해당 입력과 평가 기준 범위에서 읽을 수 있습니다. [10건의 출력 기록](docs/model_evaluation_reports/v_fin_27B_merged_f1827b00/)
+- **27B `v_fin` 병합·평가** — V18 LoRA 가중치를 기본 모델에 병합하고 [Hugging Face 모델](https://huggingface.co/Ssum-mer/qwen3.8-27b-growpath-v18)을 올렸습니다. 변경한 공통 입력 10건으로 A100 BF16 추론을 실행했고, 평가 결과를 Streamlit과 Neon DB에 반영했습니다. 점수는 [V18 5차원 재평가](docs/최신_평가_결과_보고서.md#v18-5차원-재평가)를 기준으로 합니다. [10건의 출력 기록](docs/model_evaluation_reports/v_fin_27B_merged_f1827b00/)
 - **Qwen3.5-4B 확장 3,000건 P01~P03 완료**: `Qwen/Qwen3.5-4B` 확장 3,000건 학습(P01, P02, P03) 및 1단계~4단계 비교 보고서(`docs/model_evaluation_reports/`)와 대시보드 연동을 완료했다. 상세 내역은 [파인튜닝 히스토리](docs/파인튜닝_히스토리.md) 및 [최신 평가 결과 보고서](docs/최신_평가_결과_보고서.md)를 참조한다.
 
 project_v2는 별도 로컬 저장소이며 push 금지다. 기존 project P01 실행 설정은 별도 유지한다.
